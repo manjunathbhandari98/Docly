@@ -1,0 +1,20 @@
+import { useState } from "react";
+import "./App.css";
+import Header from "./pages/Header";
+import Sidebar from "./pages/Sidebar";
+
+function App() {
+  const [sidebarOpen, setSidebarOpen] = useState(false);
+
+  return (
+    <div className="relative">
+      <Header onMenuClick={() => setSidebarOpen(true)} />
+      <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <main className="p-4">
+        <h1>Home Page</h1>
+      </main>
+    </div>
+  );
+}
+
+export default App;
