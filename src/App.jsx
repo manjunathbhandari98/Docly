@@ -1,6 +1,7 @@
 import { useState } from "react";
 import "./App.css";
 import Header from "./pages/Header";
+import Home from "./pages/Home";
 import Sidebar from "./pages/Sidebar";
 
 function App() {
@@ -10,8 +11,8 @@ function App() {
     <div className="relative">
       <Header onMenuClick={() => setSidebarOpen(true)} />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <main className="p-4">
-        <h1>Home Page</h1>
+      <main>
+        <Home />
       </main>
     </div>
   );

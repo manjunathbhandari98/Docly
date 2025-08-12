@@ -1,5 +1,13 @@
+import Banner from "../components/home/Banner";
+import Services from "../components/home/Services";
+
 const Home = () => {
-  return <div className="">Home</div>;
+  return (
+    <>
+      <Banner />
+      <Services />
+    </>
+  );
 };
 
 export default Home;

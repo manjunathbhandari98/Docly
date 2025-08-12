@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import Logo from "../components/Logo";
 
 const Sidebar = ({ isOpen, onClose }) => {
-  const login = false;
+  const login = true;
 
   const navlinks = [
     { name: "Home", link: "/" },
