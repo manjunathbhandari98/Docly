@@ -1,5 +1,6 @@
 import { useState } from "react";
 import "./App.css";
+import Footer from "./pages/Footer";
 import Header from "./pages/Header";
 import Home from "./pages/Home";
 import Sidebar from "./pages/Sidebar";
@@ -14,6 +15,7 @@ function App() {
       <main>
         <Home />
       </main>
+      <Footer />
     </div>
   );
 }
