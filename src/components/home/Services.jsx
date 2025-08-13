@@ -29,7 +29,10 @@ const Services = () => {
   ];
 
   return (
-    <div className="flex justify-center items-center md:w-[80%] w-full rounded-2xl top-130 left-40 p-8 md:absolute bg-gradient-to-br from-blue-50 to-white shadow-2xl">
+    <div
+      className="flex justify-center items-center md:w-[80%] w-full rounded-2xl top-130 left-40 p-8 md:absolute 
+     bg-white md:shadow-2xl"
+    >
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         {services.map((service, index) => (
           <div
