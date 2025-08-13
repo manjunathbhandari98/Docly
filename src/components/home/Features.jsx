@@ -23,7 +23,7 @@ const Features = () => {
   ];
   return (
     <div className="max-w-5xl mx-auto py-20">
-      <div className="flex justify-around gap-5">
+      <div className="flex md:flex-row flex-col justify-around gap-5">
         {features.map((feature, index) => (
           <div
             key={index}
