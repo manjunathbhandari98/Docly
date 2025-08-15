@@ -6,8 +6,6 @@ import { doctors } from "./../data/doctors";
 
 const Doctorslist = () => {
   const { location } = useParams();
-  const { speciality } = useParams();
-  const { date } = useParams();
 
   const specialityOptions = [
     { id: 1, option: "Cardiology", value: "cardiology" },
