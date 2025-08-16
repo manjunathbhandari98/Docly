@@ -1,6 +1,8 @@
 import { Coins, Hospital, Star } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const DoctorCard = ({ info }) => {
+  const navigate = useNavigate();
   return (
     <div className="md:p-6 p-4 rounded-2xl bg-white shadow-lg hover:shadow-2xl transition-shadow duration-300 md:max-w-sm w-full">
       {/* Profile Section */}
@@ -37,7 +39,12 @@ const DoctorCard = ({ info }) => {
         </div>
 
         {/* CTA Button */}
-        <button className="mt-4 w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors duration-300">
+        <button
+          onClick={() => {
+            navigate(`/doctor/${info.id}`);
+          }}
+          className="mt-4 w-full py-3 rounded-lg bg-blue-600 hover:bg-blue-700 text-white font-semibold transition-colors duration-300"
+        >
           View Doctor
         </button>
       </div>
