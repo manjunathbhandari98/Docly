@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import MyAppointments from "./pages/Appointments";
 import DoctorProfile from "./pages/DoctorProfile";
 import Doctorslist from "./pages/Doctorslist";
 import FindDoctor from "./pages/FindDoctor";
@@ -13,10 +14,13 @@ function App() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
 
   return (
-    <div className="relative bg-blue-50/50">
+    <div className="flex flex-col min-h-screen bg-blue-50/50">
+      {/* Header */}
       <Header onMenuClick={() => setSidebarOpen(true)} />
       <Sidebar isOpen={sidebarOpen} onClose={() => setSidebarOpen(false)} />
-      <main>
+
+      {/* Main Content */}
+      <main className="flex-grow">
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/find-doctor" element={<FindDoctor />} />
@@ -25,8 +29,11 @@ function App() {
             element={<Doctorslist />}
           />
           <Route path="/doctor/:id" element={<DoctorProfile />} />
+          <Route path="/my-appointments" element={<MyAppointments />} />
         </Routes>
       </main>
+
+      {/* Footer (always at bottom) */}
       <Footer />
     </div>
   );

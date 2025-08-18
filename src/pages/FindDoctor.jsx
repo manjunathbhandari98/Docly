@@ -80,6 +80,12 @@ const FindDoctor = () => {
           <input
             value={date}
             onChange={(e) => setDate(e.target.value)}
+            min={new Date().toISOString().split("T")[0]}
+            max={
+              new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // +30 days
+                .toISOString()
+                .split("T")[0]
+            }
             className="p-2 w-full bg-transparent outline-none border-none text-gray-700"
             type="date"
           />
