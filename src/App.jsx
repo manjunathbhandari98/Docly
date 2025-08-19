@@ -2,12 +2,14 @@ import { useState } from "react";
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
 import MyAppointments from "./pages/Appointments";
+import Contact from "./pages/Contact";
 import DoctorProfile from "./pages/DoctorProfile";
 import Doctorslist from "./pages/Doctorslist";
 import FindDoctor from "./pages/FindDoctor";
 import Footer from "./pages/Footer";
 import Header from "./pages/Header";
 import Home from "./pages/Home";
+import Services from "./pages/Services";
 import Sidebar from "./pages/Sidebar";
 
 function App() {
@@ -30,6 +32,8 @@ function App() {
           />
           <Route path="/doctor/:id" element={<DoctorProfile />} />
           <Route path="/my-appointments" element={<MyAppointments />} />
+          <Route path="/services" element={<Services />} />
+          <Route path="/contact-us" element={<Contact />} />
         </Routes>
       </main>
 

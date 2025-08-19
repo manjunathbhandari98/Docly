@@ -34,20 +34,22 @@ const FindDoctor = () => {
   };
 
   return (
-    <div className="p-10 w-full space-y-4">
-      <h2 className="text-6xl font-bold text-center mt-10">
+    <div className="px-4 md:px-10 w-full space-y-6">
+      {/* Heading */}
+      <h2 className="text-3xl md:text-5xl font-bold text-center mt-10 leading-tight">
         Find and Book Trusted Doctors Near You
       </h2>
-      <p className="text-2xl text-center">
+      <p className="text-base md:text-xl text-center text-gray-600">
         Fast, easy, and secure appointments anytime.
       </p>
 
-      <div className="mt-10 px-5 rounded-xl md:bg-white shadow-xl mx-auto flex flex-col md:flex-row gap-3 max-w-5xl py-7 justify-around">
+      {/* Search Card */}
+      <div className="mt-8 md:bg-white md:shadow-lg md:rounded-2xl p-5 md:p-8 max-w-5xl mx-auto space-y-7 md:space-y-0 md:flex md:gap-4 md:items-center">
         {/* Speciality Dropdown */}
-        <div className="border-gray-300 border rounded-xl p-2 bg-white shadow-sm">
+        <div className="border border-gray-300 rounded-xl p-3 flex-1 bg-white flex items-center">
           <select
             name="speciality"
-            className="p-2 w-full bg-transparent outline-none border-none text-gray-700"
+            className="w-full bg-transparent outline-none text-gray-700 text-sm md:text-base"
             value={selectedSpeciality}
             onChange={(e) => setSelectedSpeciality(e.target.value)}
           >
@@ -63,44 +65,44 @@ const FindDoctor = () => {
         </div>
 
         {/* Location Input */}
-        <div className="border-gray-300 border rounded-xl p-2 bg-white flex items-center gap-1 shadow-sm">
-          <MapPin className="text-gray-400" />
+        <div className="border border-gray-300 rounded-xl p-3 flex-1 bg-white flex items-center gap-2">
+          <MapPin className="text-gray-400 w-5 h-5" />
           <input
             value={location}
             onChange={(e) => setLocation(e.target.value)}
-            name="location"
-            className="p-2 w-full bg-transparent outline-none border-none text-gray-700"
             placeholder="Location"
+            className="w-full bg-transparent outline-none text-gray-700 text-sm md:text-base"
           />
         </div>
 
         {/* Date Input */}
-        <div className="border-gray-300 border rounded-xl p-2 bg-white flex items-center gap-1 shadow-sm">
-          <Calendar className="text-gray-400" />
+        <div className="border border-gray-300 rounded-xl p-3 flex-1 bg-white flex items-center gap-2">
+          <Calendar className="text-gray-400 w-5 h-5" />
           <input
             value={date}
             onChange={(e) => setDate(e.target.value)}
+            type="date"
             min={new Date().toISOString().split("T")[0]}
             max={
               new Date(Date.now() + 30 * 24 * 60 * 60 * 1000) // +30 days
                 .toISOString()
                 .split("T")[0]
             }
-            className="p-2 w-full bg-transparent outline-none border-none text-gray-700"
-            type="date"
+            className="w-full bg-transparent outline-none text-gray-700 text-sm md:text-base"
           />
         </div>
 
         {/* Search Button */}
-        <div
+        <button
           onClick={handleSearch}
-          className="cursor-pointer text-white justify-center px-16 py-5 rounded-xl p-2 bg-blue-700 flex items-center gap-2 shadow-sm"
+          className="w-full md:w-auto flex justify-center items-center gap-2 px-6 py-3 rounded-xl bg-blue-600 text-white font-semibold text-sm md:text-base shadow-md hover:bg-blue-700 transition-colors"
         >
-          <Search />
-          <h2 className="text-xl font-semibold">Search</h2>
-        </div>
+          <Search className="w-5 h-5" />
+          Search
+        </button>
       </div>
 
+      {/* Specialities Section */}
       <Specialities />
     </div>
   );

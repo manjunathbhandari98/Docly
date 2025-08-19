@@ -1,31 +1,33 @@
 import { Calendar, Clock, Hospital } from "lucide-react";
+import { useNavigate } from "react-router-dom";
 
 const MyAppointments = ({
   appointments = [
-    {
-      id: 1,
-      doctor: {
-        name: "Dr. Ananya Sharma",
-        profileImage: "https://randomuser.me/api/portraits/women/44.jpg",
-        specialistIn: "Cardiology",
-        hospitalName: "Apollo Hospitals, Delhi",
-      },
-      date: "2025-08-20",
-      time: "10:30 AM",
-    },
-    {
-      id: 2,
-      doctor: {
-        name: "Dr. Ramesh Kumar",
-        profileImage: "https://randomuser.me/api/portraits/men/22.jpg",
-        specialistIn: "Dermatology",
-        hospitalName: "Fortis Hospital, Bangalore",
-      },
-      date: "2025-08-25",
-      time: "5:00 PM",
-    },
+    // {
+    //   id: 1,
+    //   doctor: {
+    //     name: "Dr. Ananya Sharma",
+    //     profileImage: "https://randomuser.me/api/portraits/women/44.jpg",
+    //     specialistIn: "Cardiology",
+    //     hospitalName: "Apollo Hospitals, Delhi",
+    //   },
+    //   date: "2025-08-20",
+    //   time: "10:30 AM",
+    // },
+    // {
+    //   id: 2,
+    //   doctor: {
+    //     name: "Dr. Ramesh Kumar",
+    //     profileImage: "https://randomuser.me/api/portraits/men/22.jpg",
+    //     specialistIn: "Dermatology",
+    //     hospitalName: "Fortis Hospital, Bangalore",
+    //   },
+    //   date: "2025-08-25",
+    //   time: "5:00 PM",
+    // },
   ],
 }) => {
+  const navigate = useNavigate();
   return (
     <div className="p-6">
       <h1 className="text-2xl font-bold mb-6">My Appointments</h1>
@@ -33,7 +35,7 @@ const MyAppointments = ({
       {appointments.length === 0 ? (
         <div className="flex flex-col items-center justify-center bg-white shadow rounded-xl p-10 text-center">
           <img
-            src="/empty-appointments.svg" // optional illustration
+            src="/no-task.png" // optional illustration
             alt="No Appointments"
             className="w-40 h-40 mb-4"
           />
@@ -41,7 +43,10 @@ const MyAppointments = ({
           <p className="text-gray-600 mb-6">
             Looks like you haven’t booked any appointments yet.
           </p>
-          <button className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700">
+          <button
+            onClick={() => navigate("/find-doctor")}
+            className="bg-blue-600 text-white px-6 py-3 rounded-lg font-medium hover:bg-blue-700"
+          >
             Book a Doctor
           </button>
         </div>
